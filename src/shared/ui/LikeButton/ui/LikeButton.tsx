@@ -1,6 +1,7 @@
 import s from './LikeButton.module.css';
 import { ReactComponent as LikeSvg } from './../../../assets/icons/like.svg';
 import classNames from 'classnames';
+import { useOptimistic } from 'react';
 import { useAppSelector } from '../../../store/utils';
 import { userSelectors } from '../../../store/slices/user';
 import {
@@ -20,19 +21,21 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 	const [setLike] = useSetLikeProductMutation();
 	const [deleteLike] = useDeleteLikeProductMutation();
 
-	const isLike = product?.likes.some((l) => l.userId === user?.id);
+	const [isLike, addLike] = useOptimistic(
+		product?.likes.some((l) => l.userId === user?.id),
+		(prev) => !prev
+	);
+
 
 	const toggleLike = async () => {
 		if (!accessToken) {
 			toast.warning('Вы не авторизованы');
 			return;
 		}
-		let response;
-		if (isLike) {
-			response = await deleteLike({ id: `${product.id}` });
-		} else {
-			response = await setLike({ id: `${product.id}` });
-		}
+		addLike(!isLike);
+		const response = isLike
+			? await deleteLike({ id: `${product.id}` })
+			: await setLike({ id: `${product.id}` });
 
 		if (response.error) {
 			const error = response.error as IErrorResponse;
