@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect, useRef } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import {
@@ -21,6 +21,12 @@ import { getMessageFromError } from '../../../shared/utils';
 import { useSignUpMutation } from '../../../shared/store/api/authApi';
 
 export const SignUpForm: FC = () => {
+	const emailRef = useRef<HTMLInputElement>(null);
+
+	useEffect(() => {
+		emailRef.current?.focus();
+	}, []);
+
 	const dispatch = useDispatch();
 	// navigate поможет сделать редирект в нужный момент
 	const navigate = useNavigate();
@@ -101,6 +107,7 @@ export const SignUpForm: FC = () => {
 						control={control}
 						render={({ field }) => (
 							<TextField
+								inputRef={emailRef}
 								margin='normal'
 								label='Email Address'
 								type='email'
