@@ -1,7 +1,7 @@
 import s from './LikeButton.module.css';
 import { ReactComponent as LikeSvg } from './../../../assets/icons/like.svg';
 import classNames from 'classnames';
-import { useOptimistic } from 'react';
+import { startTransition, useOptimistic } from 'react';
 import { useAppSelector } from '../../../store/utils';
 import { userSelectors } from '../../../store/slices/user';
 import {
@@ -23,7 +23,8 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 
 	const [isLike, addLike] = useOptimistic(
 		product?.likes.some((l) => l.userId === user?.id),
-		(prev) => !prev
+		(prev) =>  !prev
+	
 	);
 
 
@@ -32,14 +33,14 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 			toast.warning('Вы не авторизованы');
 			return;
 		}
-		addLike(!isLike);
+		startTransition(() => addLike(!isLike));
 		const response = isLike
 			? await deleteLike({ id: `${product.id}` })
 			: await setLike({ id: `${product.id}` });
 
 		if (response.error) {
 			const error = response.error as IErrorResponse;
-			toast.error(error.data.message);
+			toast.error(error.data?.message || 'Не удалось изменить лайк');
 		}
 	};
 
