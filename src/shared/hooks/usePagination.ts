@@ -1,28 +1,37 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 export const usePagination = <T>(data: T[], itemsPerPage: number) => {
 	const [currentPage, setCurrentPage] = useState<number>(1);
-	const countPages = Math.ceil(data.length / itemsPerPage);
+	const countPages = useMemo(
+		() => Math.ceil(data.length / itemsPerPage),
+		[data.length, itemsPerPage]
+	);
 	const MIN_PAGE = 1;
 
-	function getCurrentData() {
-		const start = (currentPage - 1) * itemsPerPage;
-		const end = start + itemsPerPage;
-		return data.slice(start, end);
-	}
+	const getCurrentData = useMemo(
+		() =>
+			data.slice(
+				(currentPage - 1) * itemsPerPage,
+				(currentPage - 1) * itemsPerPage + itemsPerPage
+			),
+		[data, currentPage, itemsPerPage]
+	);
 
-	function nextPage() {
+	const nextPage = useCallback(() => {
 		setCurrentPage((currentPage) => Math.min(currentPage + 1, countPages));
-	}
+	}, [countPages]);
 
-	function prevPage() {
+	const prevPage = useCallback(() => {
 		setCurrentPage((currentPage) => Math.max(currentPage - 1, MIN_PAGE));
-	}
+	}, []);
 
-	function setPagePaginated(page: number) {
-		const pageNumber = Math.max(MIN_PAGE, page);
-		setCurrentPage(() => Math.min(pageNumber, countPages));
-	}
+	const setPagePaginated = useCallback(
+		(page: number) => {
+			const pageNumber = Math.max(MIN_PAGE, page);
+			setCurrentPage(() => Math.min(pageNumber, countPages));
+		},
+		[countPages]
+	);
 
 	return {
 		getCurrentData,

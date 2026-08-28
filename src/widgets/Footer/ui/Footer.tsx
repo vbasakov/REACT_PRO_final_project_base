@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import classNames from 'classnames';
 import Instagram from '../../../shared/assets/images/instagram.svg';
 import Telegram from '../../../shared/assets/images/telegram.svg';
@@ -7,7 +8,7 @@ import Whatsapp from '../../../shared/assets/images/whatsapp.svg';
 import s from './Footer.module.css';
 import { Logo } from '../../../shared/ui/Logo';
 
-export const Footer = () => {
+export const Footer = memo(() => {
 	return (
 		<footer className={s.footer}>
 			<div className='container'>
@@ -96,4 +97,5 @@ export const Footer = () => {
 			</div>
 		</footer>
 	);
-};
+});
+Footer.displayName = 'Footer';

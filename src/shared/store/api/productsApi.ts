@@ -83,10 +83,8 @@ export const productsApi = createApi({
 				url: `/products/${id}/likes`,
 				method: 'PUT',
 			}),
-			invalidatesTags: (productFromBE) => [
-				{ type: 'Products', id: 'list' },
-				{ type: 'Products', id: productFromBE?.like.productId },
-			],
+			// invalidatesTags временно убран, чтобы не сбрасывать оптимистичный лайк
+			// повторным запросом на реальный сервер (mock-пользователь).
 		}),
 		deleteLikeProduct: builder.mutation<
 			DeleteLikeResponse,
@@ -96,10 +94,7 @@ export const productsApi = createApi({
 				url: `/products/${id}/likes`,
 				method: 'DELETE',
 			}),
-			invalidatesTags: (productFromBE) => [
-				{ type: 'Products', id: 'list' },
-				{ type: 'Products', id: productFromBE?.product.productId },
-			],
+			// invalidatesTags убран по той же причине.
 		}),
 	}),
 });

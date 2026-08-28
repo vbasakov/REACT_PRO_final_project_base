@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import classNames from 'classnames';
 import s from './Card.module.css';
 import { Price } from './Price/ui/Price';
@@ -11,7 +12,7 @@ import { CartCounter } from '../../CartCounter';
 type CardProps = {
 	product: Product;
 };
-export const Card = ({ product }: CardProps) => {
+export const Card = memo(({ product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
 	const isProductInCart = cartProducts.some((p) => p.id === id);
@@ -67,4 +68,5 @@ export const Card = ({ product }: CardProps) => {
 			)}
 		</article>
 	);
-};
+});
+Card.displayName = 'Card';

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useEffect, useRef } from 'react';
 import {
 	Avatar,
 	Box,
@@ -22,6 +22,12 @@ import { userActions } from '../../../shared/store/slices/user';
 import { getMessageFromError } from '../../../shared/utils';
 
 export const SignInForm: FC = () => {
+	const emailRef = useRef<HTMLInputElement>(null);
+
+	useEffect(() => {
+		emailRef.current?.focus();
+	}, []);
+
 	const dispatch = useDispatch();
 	const location = useLocation();
 	// navigate поможет сделать редирект в нужный момент
@@ -107,6 +113,7 @@ export const SignInForm: FC = () => {
 						control={control}
 						render={({ field }) => (
 							<TextField
+								inputRef={emailRef}
 								margin='normal'
 								label='Email Address'
 								type='email'

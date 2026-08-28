@@ -1,3 +1,4 @@
+import { useCallback, useMemo } from 'react';
 import { useAppDispatch, useAppSelector } from '../../../store/utils';
 import {
 	productsActions,
@@ -14,31 +15,37 @@ export const useSort = () => {
 
 	const sort = useAppSelector(productsSelectors.getSort);
 
-	const setSort = (newSort: Sort) => {
-		dispatch(productsActions.setSort(newSort));
-	};
+	const setSort = useCallback(
+		(newSort: Sort) => {
+			dispatch(productsActions.setSort(newSort));
+		},
+		[dispatch]
+	);
 
-	const sortParams: SortParams[] = [
-		{
-			title: 'Дешевые',
-			value: 'low-price',
-			href: '#',
-		},
-		{
-			title: 'Дорогие',
-			value: 'high-price',
-			href: '#',
-		},
-		{
-			title: 'Новые',
-			value: 'newest',
-			href: '#',
-		},
-		{
-			title: 'Старые',
-			value: 'oldest',
-			href: '#',
-		},
-	];
+	const sortParams = useMemo<SortParams[]>(
+		() => [
+			{
+				title: 'Дешевые',
+				value: 'low-price',
+				href: '#',
+			},
+			{
+				title: 'Дорогие',
+				value: 'high-price',
+				href: '#',
+			},
+			{
+				title: 'Новые',
+				value: 'newest',
+				href: '#',
+			},
+			{
+				title: 'Старые',
+				value: 'oldest',
+				href: '#',
+			},
+		],
+		[]
+	);
 	return { sort, setSort, sortParams };
 };
