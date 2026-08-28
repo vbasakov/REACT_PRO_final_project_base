@@ -1,12 +1,19 @@
+import { useState } from 'react';
 import classNames from 'classnames';
 import s from './ReviewList.module.css';
 import { Rating } from '../../../shared/ui/Rating';
+import { Modal } from '../../../shared/ui/Modal';
 import { ReviewForm } from './ReviewForm/ReviewForm';
 
 type ReviewListProps = {
 	product: Product;
 };
 export const ReviewList = ({ product }: ReviewListProps) => {
+	const [isModalOpen, setIsModalOpen] = useState(false);
+
+	const handleOpenModal = () => setIsModalOpen(true);
+	const handleCloseModal = () => setIsModalOpen(false);
+
 	return (
 		<div className={classNames(s['product__reviews'])}>
 			{product.reviews.map((review) => (
@@ -23,7 +30,18 @@ export const ReviewList = ({ product }: ReviewListProps) => {
 			))}
 
 			<h2>Отзыв о товаре {product.name}</h2>
-			<ReviewForm />
+			<button
+				type='button'
+				className={classNames(s['button'], s['button_type_primary'])}
+				onClick={handleOpenModal}>
+				Оставить отзыв
+			</button>
+
+			{isModalOpen && (
+				<Modal title='Оставить отзыв' onClose={handleCloseModal}>
+					<ReviewForm />
+				</Modal>
+			)}
 		</div>
 	);
 };
