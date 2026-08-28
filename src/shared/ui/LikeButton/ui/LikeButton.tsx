@@ -23,10 +23,8 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 
 	const [isLike, addLike] = useOptimistic(
 		product?.likes.some((l) => l.userId === user?.id),
-		(prev) =>  !prev
-	
+		(prev) => !prev
 	);
-
 
 	const toggleLike = async () => {
 		if (!accessToken) {
